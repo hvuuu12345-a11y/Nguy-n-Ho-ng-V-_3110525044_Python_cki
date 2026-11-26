@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero">
+  <span class="eyebrow">Học phần Lập trình Python nâng cao</span>
+  <h1>Bốn bài tập,<br><span class="grad">một website</span></h1>
+  <p class="lead">Mô phỏng chuyển động Brown, bảng điều khiển phân tích cổ phiếu, hồi quy tuyến tính và phân tích lạm phát với tăng trưởng GDP của Việt Nam, mỗi bài một tab.</p>
+  <div class="cta">
+    <a class="btn primary" href="/bai1/">Bắt đầu từ Bài 1</a>
+    <a class="btn ghost" href="/docs">Xem tài liệu API</a>
+  </div>
+  <ul class="chips" aria-label="Công nghệ">
+    <li>numpy</li><li>scikit-learn</li><li>seaborn</li><li>ipywidgets</li><li>matplotlib.animation</li><li>FastAPI</li>
+  </ul>
+</header>
+<main>
+  <section class="lessons" aria-label="Các bài">
+    <article class="lesson">
+      <span class="num">01</span>
+      <span class="tag">numpy · animation</span>
+      <h2>Chuyển động Brown trong hộp kín</h2>
+      <p>Các hạt bụi đi theo bước ngẫu nhiên Gauss 3 chiều, bị phản xạ ở thành hộp nên không bao giờ ra ngoài. Xem trực tiếp, xoay hộp 3D, chỉnh thông số và xem video xuất bằng matplotlib.</p>
+      <ul><li>Vết đường đi, ba hình chiếu xy, yz, xz</li><li>Tệp nộp bài: <code>brownian.py</code></li></ul>
+      <a class="go" href="/bai1/">Mở Bài 1 <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="lesson">
+      <span class="num">02</span>
+      <span class="tag">ipywidgets · numpy</span>
+      <h2>Bảng điều khiển biến động giá cổ phiếu</h2>
+      <p>Ba module: bộ lọc và nút điều khiển, bảng số liệu, biểu đồ (nến, đường giá, % thay đổi, phân bố, biên độ, biến động theo tháng). Có xuất CSV.</p>
+      <ul><li>365 ngày giao dịch, 7 mức giá mỗi ngày</li><li>Tệp nộp bài: <code>dashboard.py</code>, <code>stock.py</code></li></ul>
+      <a class="go" href="/bai2/">Mở Bài 2 <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="lesson">
+      <span class="num">03</span>
+      <span class="tag">scikit-learn · ipywidgets</span>
+      <h2>Hồi quy: cholesterol theo tuổi và BMI</h2>
+      <p>Phân tích tương quan, ba mô hình (theo tuổi, theo BMI, theo cả hai) và hai công cụ: tính BMI từ chiều cao, cân nặng; dự đoán cholesterol.</p>
+      <ul><li>R², RMSE và R² Leave-One-Out cho từng mô hình</li><li>Tệp nộp bài: <code>regression.py</code>, <code>regression_widgets.py</code></li></ul>
+      <a class="go" href="/bai3/">Mở Bài 3 <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="lesson">
+      <span class="num">04</span>
+      <span class="tag">seaborn</span>
+      <h2>Lạm phát và tăng trưởng GDP Việt Nam</h2>
+      <p>Diễn biến lạm phát trong mối liên hệ với tăng trưởng GDP 1996–2024: tương quan, độ trễ, so sánh theo giai đoạn, nhận xét và các biểu đồ seaborn.</p>
+      <ul><li>Chọn khoảng năm và ngưỡng lạm phát cao</li><li>Tệp nộp bài: <code>inflation_gdp.py</code></li></ul>
+      <a class="go" href="/bai4/">Mở Bài 4 <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+  <section class="block note">
+    <h3>Cấu trúc mã nguồn</h3>
+    <p>Mỗi bài có một mô-đun tính toán ở thư mục gốc, một router FastAPI trong <code>pages/</code>, một mẫu giao diện trong <code>templates/</code> và một tệp JavaScript thuần (canvas) trong <code>static/js/</code>. Kiểm thử nằm trong <code>tests/</code>.</p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Lạm phát và tăng trưởng GDP của Việt Nam{% endblock %}
+{% block content %}
+<header class="top">
+  <span class="eyebrow">Bài 4 · seaborn</span>
+  <h1>Lạm phát và tăng trưởng GDP của Việt Nam</h1>
+  <p>Diễn biến lạm phát trong mối liên hệ với tăng trưởng GDP qua các năm. Chọn khoảng năm và ngưỡng lạm phát cao để xem số liệu và biểu đồ cập nhật.</p>
+</header>
+
+<main>
+  <section class="block" aria-label="Điều khiển">
+    <div class="controls">
+      <div class="row">
+        <label>Từ năm <output id="fromOut">{{ y0 }}</output>
+          <input id="from" type="range" min="{{ y0 }}" max="{{ y1 }}" value="{{ y0 }}"></label>
+        <label>Đến năm <output id="toOut">{{ y1 }}</output>
+          <input id="to" type="range" min="{{ y0 }}" max="{{ y1 }}" value="{{ y1 }}"></label>
+        <label>Ngưỡng lạm phát cao (%) <output id="thrOut">9</output>
+          <input id="thr" type="range" min="3" max="20" step="0.5" value="9"></label>
+        <button id="reset" type="button">Đặt lại</button>
+      </div>
+    </div>
+    <div class="cards" id="kpis"></div>
+  </section>
+
+  <section class="block" aria-label="Diễn biến theo thời gian">
+    <h2>1. Diễn biến theo thời gian</h2>
+    <div class="row" style="margin-bottom:.6rem"><label>Kiểu biểu đồ
+      <select id="kind"><option value="lines">Hai đường cùng trục</option><option value="dual">Cột lạm phát + đường GDP (trục kép)</option></select></label></div>
+    <div class="chartbox"><canvas id="c_time" aria-label="Lạm phát và tăng trưởng GDP theo năm"></canvas><div class="readline" id="hover_time">Di chuột lên biểu đồ để xem số liệu từng năm. Vùng nền xanh nhạt là khoảng năm đang phân tích.</div></div>
+  </section>
+
+  <section class="block" aria-label="Mối liên hệ">
+    <h2>2. Mối liên hệ giữa lạm phát và tăng trưởng GDP</h2>
+    <div class="grid2">
+      <div class="chartbox"><canvas id="c_scatter" class="short" aria-label="GDP theo lạm phát"></canvas><div class="readline" id="hover_sc">Mỗi điểm là một năm; màu theo giai đoạn.</div></div>
+      <div class="chartbox"><canvas id="c_lag" class="short" aria-label="Tương quan có độ trễ"></canvas><div class="readline">k &gt; 0: lạm phát của các năm sau; k &lt; 0: các năm trước.</div></div>
+    </div>
+    <p class="note" id="corrnote"></p>
+  </section>
+
+  <section class="block" aria-label="Theo giai đoạn">
+    <h2>3. So sánh theo giai đoạn</h2>
+    <div class="tablewrap"><table class="data" id="periods"></table></div>
+    <h3 style="margin-top:1.2rem">Năm lạm phát cao so với các năm còn lại</h3>
+    <div class="cards" id="groups"></div>
+  </section>
+
+  <section class="block theory" aria-label="Nhận xét">
+    <h2>4. Nhận xét</h2>
+    <p><b>Từng chỉ tiêu.</b> Tăng trưởng GDP khá ổn định, trung bình 6,4%/năm, chỉ giảm sâu ở vài năm đặc biệt (2020–2021 do Covid-19). Lạm phát biến động mạnh hơn nhiều (độ lệch chuẩn 5,1 điểm phần trăm), với hai đỉnh nổi bật là 2008 (23,1%) và 2011 (18,7%).</p>
+    <p><b>Quan hệ chung.</b> Trên 29 năm 1996–2024, hệ số tương quan giữa lạm phát và tăng trưởng GDP gần bằng 0 (Pearson ≈ −0,02; Spearman ≈ −0,04) và các độ trễ ±1–2 năm cũng yếu (|r| ≤ 0,17). Vậy dữ liệu này không cho thấy quan hệ tuyến tính rõ rệt: năm lạm phát cao không đi kèm tăng trưởng thấp một cách có hệ thống.</p>
+    <p><b>Theo giai đoạn.</b> 1996–2000: GDP ≈ 7,0%, lạm phát thấp (3,7%), có năm giảm phát 2000 (−1,7%) sau khủng hoảng tài chính châu Á. 2001–2007: tăng trưởng ổn định ≈ 6,9%, lạm phát tăng dần lên ≈ 5,5%. 2008–2011: lạm phát cao nhất (trung bình 14,4%), GDP chậm lại ≈ 6,0%; đây là giai đoạn duy nhất lạm phát cao đi cùng tăng trưởng thấp hơn, nhưng cũng trùng với khủng hoảng tài chính toàn cầu nên không thể quy riêng cho lạm phát. 2012–2019: lạm phát được kiềm chế (4,1%), GDP phục hồi ≈ 6,6%. 2020–2024: lạm phát thấp (1,8–3,6%) nhưng tăng trưởng thấp nhất giai đoạn (≈ 5,2%) do Covid-19, rồi bật lại 8,5% năm 2022.</p>
+    <p><b>Hạn chế.</b> Chỉ có {{ n }} quan sát hàng năm và chưa kiểm soát các yếu tố khác (đầu tư, xuất khẩu, tỉ giá, cú sốc toàn cầu), nên kết luận chỉ mang tính mô tả, không nói lên quan hệ nhân quả. Ngưỡng lạm phát cao do người phân tích chọn, và nhóm năm lạm phát cao chỉ có vài năm nên so sánh mang tính minh họa.</p>
+  </section>
+
+  <section class="block" aria-label="Biểu đồ seaborn">
+    <h2>5. Biểu đồ seaborn</h2>
+    <p class="note">Tạo bằng <code>python inflation_gdp.py</code> trên toàn bộ dữ liệu.</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="/static/img/bai4/series.png" alt="Diễn biến GDP và lạm phát"><figcaption>Diễn biến từng chỉ tiêu</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai4/dual_axis.png" alt="Trục kép"><figcaption>Lạm phát (cột) và GDP (đường)</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai4/scatter.png" alt="Phân tán"><figcaption>GDP theo lạm phát</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai4/lag_corr.png" alt="Độ trễ"><figcaption>Tương quan có độ trễ</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai4/periods.png" alt="Giai đoạn"><figcaption>Theo giai đoạn</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai4/groups.png" alt="Nhóm lạm phát cao"><figcaption>GDP theo mức lạm phát</figcaption></figure>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.SITE_BASE = "/bai4/";</script>
+<script src="/static/js/bai4.js"></script>
+{% endblock %}

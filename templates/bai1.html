@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Chuyển động Brown trong hộp kín{% endblock %}
+{% block content %}
+<header class="top">
+  <span class="eyebrow">Bài 1 · numpy, animation</span>
+  <h1>Chuyển động Brown của các hạt bụi trong hộp kín</h1>
+  <p>Mỗi hạt đi theo một bước ngẫu nhiên Gauss ba chiều; khi chạm thành hộp, hạt bị phản xạ trở lại nên không bao giờ ra khỏi hộp.</p>
+</header>
+
+<main>
+  <section class="stage" aria-label="Mô phỏng trực tiếp">
+    <div class="view3d">
+      <canvas id="c3d" aria-label="Hộp 3D với các hạt và vết đường đi"></canvas>
+      <span class="hint">Kéo chuột để xoay hộp</span>
+    </div>
+    <div class="planes">
+      <figure><figcaption>xy</figcaption><canvas id="cxy"></canvas></figure>
+      <figure><figcaption>yz</figcaption><canvas id="cyz"></canvas></figure>
+      <figure><figcaption>xz</figcaption><canvas id="cxz"></canvas></figure>
+    </div>
+  </section>
+
+  <section class="readout" aria-live="off">
+    <ul id="coords"></ul>
+    <p id="status"></p>
+  </section>
+
+  <section class="controls" aria-label="Điều khiển">
+    <div class="row transport">
+      <button id="play" type="button">Tạm dừng</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Thời điểm">
+      <label>Tốc độ
+        <select id="speed">
+          <option value="0.5">0,5×</option><option value="1">1×</option>
+          <option value="2" selected>2×</option><option value="5">5×</option>
+        </select>
+      </label>
+      <label class="check"><input id="trail" type="checkbox" checked> Hiện vết</label>
+    </div>
+    <div class="row params">
+      <label>Số hạt <output id="nOut">3</output>
+        <input id="n" type="range" min="1" max="6" value="3"></label>
+      <label>Số bước <output id="stepsOut">1000</output>
+        <input id="steps" type="range" min="100" max="3000" step="100" value="1000"></label>
+      <label>Độ lệch chuẩn mỗi bước σ <output id="sigmaOut">0,15</output>
+        <input id="sigma" type="range" min="0.02" max="0.5" step="0.01" value="0.15"></label>
+      <label>Hạt giống ngẫu nhiên
+        <input id="seed" type="number" min="0" placeholder="ngẫu nhiên"></label>
+      <button id="run" type="button" class="primary">Mô phỏng lại</button>
+    </div>
+  </section>
+
+  <section class="video">
+    <h2>Video xuất bằng matplotlib.animation</h2>
+    <video controls preload="metadata" src="/static/video/brownian.mp4"></video>
+  </section>
+
+  <section class="theory">
+    <h2>Mô hình</h2>
+    <p>Vị trí hạt tại bước n là S<sub>n</sub> = S<sub>n−1</sub> + X<sub>n</sub>, trong đó các bước X<sub>n</sub> độc lập, cùng phân phối N(0, σ²I₃). Khi số bước tăng và σ giảm tương ứng, đường đi xấp xỉ quá trình Wiener, với gia số W<sub>t+s</sub> − W<sub>s</sub> ~ N(0, t).</p>
+    <p>Điều kiện biên: đường đi tự do được gập vào đoạn [−L, L] trên từng toạ độ bằng phép phản xạ, với L = {{ half|int }}. Cách này đúng cả khi một bước nhảy dài hơn bề rộng hộp.</p>
+    <p>Độ lệch điển hình sau n bước trong không gian tự do cỡ σ√n. Với σ = 0,15 và 1000 bước, giá trị này khoảng 4,7, tức cỡ nửa bề rộng hộp, nên vết đi gần như phủ khắp hộp.</p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.SITE_BASE = "/bai1/";</script>
+<script>window.HALF = {{ half }};</script>
+<script src="/static/js/bai1.js"></script>
+{% endblock %}

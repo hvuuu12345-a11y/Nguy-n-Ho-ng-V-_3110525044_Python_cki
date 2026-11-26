@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Chạy web (uvicorn --reload)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "main:app",
+        "--reload"
+      ],
+      "jinja": true
+    },
+    {
+      "name": "Bài 1: xuất video (brownian.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/brownian.py",
+      "args": [
+        "--frames",
+        "300",
+        "--out",
+        "output/brownian_demo.mp4"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Bài 2: dashboard ipywidgets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/dashboard.py",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Bài 3: hồi quy (regression.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/regression.py",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Bài 4: lạm phát và GDP (inflation_gdp.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/inflation_gdp.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}

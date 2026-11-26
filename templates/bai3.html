@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Hồi quy tuyến tính: cholesterol theo tuổi và BMI{% endblock %}
+{% block content %}
+<header class="top">
+  <span class="eyebrow">Bài 3 · scikit-learn, ipywidgets</span>
+  <h1>Hồi quy tuyến tính: cholesterol theo tuổi và BMI</h1>
+  <p>Ba mô hình hồi quy tuyến tính huấn luyện bằng scikit-learn trên {{ n }} mẫu: cholesterol theo tuổi, theo BMI, và theo cả hai. Bên dưới có công cụ tính BMI và dự đoán cholesterol.</p>
+</header>
+
+<main>
+  <section class="block" aria-label="Dữ liệu và tương quan">
+    <h2>1. Phân tích tương quan</h2>
+    <div class="grid2">
+      <div>
+        <h3>Ma trận tương quan (Pearson)</h3>
+        <table class="data" id="corr"></table>
+        <p class="note" id="corrnote"></p>
+      </div>
+      <div class="cards" id="summary"></div>
+    </div>
+    <div class="grid2">
+      <div class="chartbox"><canvas id="c_age" class="short" aria-label="Cholesterol theo tuổi"></canvas></div>
+      <div class="chartbox"><canvas id="c_bmi" class="short" aria-label="Cholesterol theo BMI"></canvas></div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Các mô hình hồi quy">
+    <h2>2. Ba mô hình hồi quy</h2>
+    <div class="tablewrap"><table class="data" id="models"></table></div>
+    <p class="note">R² (Leave-One-Out) đánh giá khách quan hơn khi chỉ có {{ n }} mẫu: mỗi mẫu lần lượt bị giữ lại làm dữ liệu kiểm tra.</p>
+    <div class="row" style="margin:.8rem 0 .4rem"><label>Xem thực tế so với dự đoán của
+      <select id="pickmodel"><option value="age">Mô hình 1: theo tuổi</option><option value="bmi">Mô hình 2: theo BMI</option><option value="age_bmi" selected>Mô hình 3: theo tuổi và BMI</option></select></label></div>
+    <div class="chartbox"><canvas id="c_fit" class="short" aria-label="Thực tế so với dự đoán"></canvas></div>
+  </section>
+
+  <section class="block" aria-label="Công cụ">
+    <h2>3. Công cụ tính toán</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Tính chỉ số BMI</h3>
+        <form id="f_bmi" class="row">
+          <label>Chiều cao (cm)<input id="b_h" type="number" step="0.5" value="165" min="50" max="250" required></label>
+          <label>Cân nặng (kg)<input id="b_w" type="number" step="0.5" value="60" min="10" max="300" required></label>
+          <button class="primary" type="submit">Tính BMI</button>
+        </form>
+        <div class="result" id="r_bmi" aria-live="polite"></div>
+        <div class="bmibar" id="bar" aria-hidden="true"></div>
+        <p class="note">Thang BMI 15 – 45: thiếu cân, bình thường, thừa cân, béo phì độ I, II, III.</p>
+      </div>
+      <div class="panel">
+        <h3>Dự đoán cholesterol</h3>
+        <form id="f_pred" class="row">
+          <label>Chiều cao (cm)<input id="p_h" type="number" step="0.5" value="170" min="50" max="250" required></label>
+          <label>Cân nặng (kg)<input id="p_w" type="number" step="0.5" value="65" min="10" max="300" required></label>
+          <label>Tuổi<input id="p_a" type="number" step="1" value="40" min="1" max="120" required></label>
+          <button class="primary" type="submit">Dự đoán</button>
+        </form>
+        <div class="result" id="r_pred" aria-live="polite"></div>
+        <p class="note">Chiều cao và cân nặng cho BMI, rồi mô hình 3 (tuổi và BMI) dự đoán cholesterol. Điểm dự đoán được đánh dấu ★ trên hai biểu đồ ở phần 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Biểu đồ seaborn">
+    <h2>4. Biểu đồ seaborn</h2>
+    <p class="note">Tạo bằng <code>python regression.py</code>.</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="/static/img/bai3/correlation.png" alt="Ma trận tương quan"><figcaption>Ma trận tương quan</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai3/pairplot.png" alt="Quan hệ từng cặp biến"><figcaption>Quan hệ từng cặp biến</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai3/single_models.png" alt="Hai mô hình một biến"><figcaption>Hai mô hình một biến</figcaption></figure>
+      <figure><img loading="lazy" src="/static/img/bai3/plane3d.png" alt="Mặt phẳng hồi quy 2 biến"><figcaption>Mặt phẳng hồi quy 2 biến</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block note">
+    <h3>Lưu ý</h3>
+    <p>Chỉ có {{ n }} mẫu, tuổi 20–63 và BMI 19,8–26,7, nên mô hình chỉ đáng tin trong khoảng này; ngoài khoảng, kết quả là ngoại suy. Tuổi và BMI tương quan với nhau (r ≈ 0,69) nên thêm BMI vào mô hình theo tuổi chỉ cải thiện R² rất ít. Đây là bài thực hành, không thay thế tư vấn y tế.</p>
+  </section>
+  <details class="ipyw">
+    <summary>Bản ipywidgets của bài (tệp nộp bài: regression_widgets.py)</summary>
+    <p class="note">Hai công cụ ở mục 3 cũng có bản IpyWidgets cho Jupyter hoặc VS Code, dùng chung mô hình trong <code>regression.py</code>. Ảnh dưới là bản chạy thật sau khi bấm "Tính BMI" và "Dự đoán cholesterol" (170 cm, 65 kg, 40 tuổi), cho cùng kết quả với trang web.</p>
+<pre>from regression_widgets import show
+show()</pre>
+    <img loading="lazy" src="/static/img/bai3/ipywidgets.png" alt="Hai widget ipywidgets của Bài 3 (chụp từ bản chạy thật)">
+  </details>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.SITE_BASE = "/bai3/";</script>
+<script src="/static/js/bai3.js"></script>
+{% endblock %}
