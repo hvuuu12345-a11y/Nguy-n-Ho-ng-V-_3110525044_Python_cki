@@ -1,6 +1,6 @@
 # Bài tập Lập trình Python nâng cao: 4 bài trên một website
 
-Website FastAPI chạy bằng uvicorn, tông màu tím nhẹ (tự đổi sáng/tối theo hệ điều hành). Mỗi bài là một tab:
+Website FastAPI chạy bằng uvicorn, phong cách sang trọng "Ivory & Gold" (sáng: giấy ngà, vàng đồng) và "Midnight & Champagne" (tối: xanh đêm, vàng champagne). Tự theo hệ điều hành, hoặc bấm nút ◐ trên thanh tab để đổi tay (trình duyệt nhớ lựa chọn). Mỗi bài là một tab:
 
 | Địa chỉ | Bài | Tệp nộp bài (`.py`) | Thư viện chính |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Tài liệu API tự sinh nằm ở `/docs`.
 |-- pages/                  router từng bài: bai1.py ... bai4.py
 |-- templates/              base.html, index.html, 404.html, bai1.html ... bai4.html
 |-- static/
-|   |-- css/style.css       giao diện tím nhẹ
+|   |-- css/style.css       giao diện Ivory & Gold / Midnight & Champagne (biến màu ở đầu tệp)
 |   |-- js/                 bai1.js ... bai4.js (JavaScript thuần, vẽ bằng canvas)
 |   |-- img/                biểu đồ seaborn, ảnh chụp widget ipywidgets
 |   `-- video/brownian.mp4  video nộp bài của Bài 1
