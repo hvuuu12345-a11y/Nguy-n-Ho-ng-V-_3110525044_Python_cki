@@ -2,7 +2,7 @@
 const API_BASE = (window.SITE_BASE || "").replace(/\/$/, "");  // /bai2 khi chạy trong website chung
 const $ = (s) => document.querySelector(s);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const UP = "#16a34a", DOWN = "#dc2626", MA = "#7c3aed";
+const UP = "#2f9460", DOWN = "#c4453d", MA = "#4f7fd0";
 const nf0 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 const pct = (v, sign = false) => (v == null ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + "%");
 const dmy = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);

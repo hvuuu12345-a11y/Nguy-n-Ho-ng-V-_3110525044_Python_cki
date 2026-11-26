@@ -2,8 +2,9 @@
 {% block content %}
 <header class="hero">
   <span class="eyebrow">Học phần Lập trình Python nâng cao</span>
-  <h1>Bốn bài tập,<br><span class="grad">một website</span></h1>
-  <p class="lead">Mô phỏng chuyển động Brown, bảng điều khiển phân tích cổ phiếu, hồi quy tuyến tính và phân tích lạm phát với tăng trưởng GDP của Việt Nam, mỗi bài một tab.</p>
+  <h1>Bài tập,<br><span class="grad">cuối kì</span></h1>
+  <div class="orn" aria-hidden="true"><i></i></div>
+  <p class="lead">Từ hạt bụi chuyển động ngẫu nhiên đến giá cổ phiếu, từ dự đoán cholesterol đến câu chuyện lạm phát của Việt Nam: bốn bài, bốn tab, xem và thử trực tiếp ngay trên trang.</p>
   <div class="cta">
     <a class="btn primary" href="/bai1/">Bắt đầu từ Bài 1</a>
     <a class="btn ghost" href="/docs">Xem tài liệu API</a>
@@ -15,34 +16,38 @@
 <main>
   <section class="lessons" aria-label="Các bài">
     <article class="lesson">
-      <span class="num">01</span>
+      <span class="num" aria-hidden="true">I</span>
       <span class="tag">numpy · animation</span>
       <h2>Chuyển động Brown trong hộp kín</h2>
-      <p>Các hạt bụi đi theo bước ngẫu nhiên Gauss 3 chiều, bị phản xạ ở thành hộp nên không bao giờ ra ngoài. Xem trực tiếp, xoay hộp 3D, chỉnh thông số và xem video xuất bằng matplotlib.</p>
+      <p class="plain"><b>Nói giản dị</b>Hình dung hạt bụi nhảy lung tung trong một chiếc hộp kính: mỗi bước đi một hướng ngẫu nhiên, chạm thành hộp thì bật ngược lại.</p>
+      <p>Các hạt đi theo bước ngẫu nhiên Gauss 3 chiều, bị phản xạ ở thành hộp nên không bao giờ ra ngoài. Xem trực tiếp, xoay hộp 3D, chỉnh thông số và xem video xuất bằng matplotlib.</p>
       <ul><li>Vết đường đi, ba hình chiếu xy, yz, xz</li><li>Tệp nộp bài: <code>brownian.py</code></li></ul>
       <a class="go" href="/bai1/">Mở Bài 1 <span aria-hidden="true">→</span></a>
     </article>
     <article class="lesson">
-      <span class="num">02</span>
+      <span class="num" aria-hidden="true">II</span>
       <span class="tag">ipywidgets · numpy</span>
       <h2>Bảng điều khiển biến động giá cổ phiếu</h2>
+      <p class="plain"><b>Nói giản dị</b>Một bảng theo dõi giá cổ phiếu cả năm: chọn khoảng ngày bạn quan tâm, rồi xem giá lên xuống qua bảng số và biểu đồ.</p>
       <p>Ba module: bộ lọc và nút điều khiển, bảng số liệu, biểu đồ (nến, đường giá, % thay đổi, phân bố, biên độ, biến động theo tháng). Có xuất CSV.</p>
       <ul><li>365 ngày giao dịch, 7 mức giá mỗi ngày</li><li>Tệp nộp bài: <code>dashboard.py</code>, <code>stock.py</code></li></ul>
       <a class="go" href="/bai2/">Mở Bài 2 <span aria-hidden="true">→</span></a>
     </article>
     <article class="lesson">
-      <span class="num">03</span>
+      <span class="num" aria-hidden="true">III</span>
       <span class="tag">scikit-learn · ipywidgets</span>
       <h2>Hồi quy: cholesterol theo tuổi và BMI</h2>
+      <p class="plain"><b>Nói giản dị</b>Tìm quy luật &ldquo;tuổi và BMI càng cao thì cholesterol thường càng cao&rdquo;, rồi dùng nó để đoán con số cho một người cụ thể.</p>
       <p>Phân tích tương quan, ba mô hình (theo tuổi, theo BMI, theo cả hai) và hai công cụ: tính BMI từ chiều cao, cân nặng; dự đoán cholesterol.</p>
       <ul><li>R², RMSE và R² Leave-One-Out cho từng mô hình</li><li>Tệp nộp bài: <code>regression.py</code>, <code>regression_widgets.py</code></li></ul>
       <a class="go" href="/bai3/">Mở Bài 3 <span aria-hidden="true">→</span></a>
     </article>
     <article class="lesson">
-      <span class="num">04</span>
+      <span class="num" aria-hidden="true">IV</span>
       <span class="tag">seaborn</span>
       <h2>Lạm phát và tăng trưởng GDP Việt Nam</h2>
-      <p>Diễn biến lạm phát trong mối liên hệ với tăng trưởng GDP 1996–2024: tương quan, độ trễ, so sánh theo giai đoạn, nhận xét và các biểu đồ seaborn.</p>
+      <p class="plain"><b>Nói giản dị</b>Giá cả tăng nhanh thì kinh tế có tăng nhanh theo không? Với số liệu 1996–2024, hai thứ này gần như không có quan hệ tuyến tính.</p>
+      <p>Diễn biến lạm phát trong mối liên hệ với tăng trưởng GDP: tương quan, độ trễ, so sánh theo giai đoạn, nhận xét và các biểu đồ seaborn.</p>
       <ul><li>Chọn khoảng năm và ngưỡng lạm phát cao</li><li>Tệp nộp bài: <code>inflation_gdp.py</code></li></ul>
       <a class="go" href="/bai4/">Mở Bài 4 <span aria-hidden="true">→</span></a>
     </article>

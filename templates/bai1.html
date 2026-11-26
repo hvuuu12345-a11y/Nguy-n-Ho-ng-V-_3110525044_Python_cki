@@ -5,9 +5,15 @@
   <span class="eyebrow">Bài 1 · numpy, animation</span>
   <h1>Chuyển động Brown của các hạt bụi trong hộp kín</h1>
   <p>Mỗi hạt đi theo một bước ngẫu nhiên Gauss ba chiều; khi chạm thành hộp, hạt bị phản xạ trở lại nên không bao giờ ra khỏi hộp.</p>
+  <p class="plain"><b>Nói giản dị</b>Hình dung hạt bụi nhảy lung tung trong một chiếc hộp kính. Bạn có thể kéo chuột để xoay hộp, chỉnh số hạt và số bước, rồi xem các hạt đi đâu.</p>
 </header>
 
 <main>
+  <section class="video">
+    <h2>Video xuất bằng matplotlib.animation</h2>
+    <video controls preload="metadata" poster="/static/img/bai1/poster.jpg" playsinline src="/static/video/brownian.mp4"></video>
+  </section>
+
   <section class="stage" aria-label="Mô phỏng trực tiếp">
     <div class="view3d">
       <canvas id="c3d" aria-label="Hộp 3D với các hạt và vết đường đi"></canvas>
@@ -48,11 +54,6 @@
         <input id="seed" type="number" min="0" placeholder="ngẫu nhiên"></label>
       <button id="run" type="button" class="primary">Mô phỏng lại</button>
     </div>
-  </section>
-
-  <section class="video">
-    <h2>Video xuất bằng matplotlib.animation</h2>
-    <video controls preload="metadata" src="/static/video/brownian.mp4"></video>
   </section>
 
   <section class="theory">

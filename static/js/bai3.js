@@ -65,7 +65,7 @@ function renderModel() {
   const L = model.corr.labels, mx = model.corr.matrix;
   const name = { age: "age", bmi: "bmi", chol: "chol" };
   $("#corr").innerHTML = `<thead><tr><th></th>${L.map((l) => `<th>${name[l]}</th>`).join("")}</tr></thead><tbody>` +
-    mx.map((row, i) => `<tr><th>${name[L[i]]}</th>${row.map((v) => `<td style="background:color-mix(in srgb, ${v >= 0 ? "#7c5cd6" : "#dc2626"} ${Math.round(Math.abs(v) * 55)}%, transparent)">${fmt(v)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    mx.map((row, i) => `<tr><th>${name[L[i]]}</th>${row.map((v) => `<td style="background:color-mix(in srgb, ${v >= 0 ? "#b08a3e" : "#b3372f"} ${Math.round(Math.abs(v) * 55)}%, transparent)">${fmt(v)}</td>`).join("")}</tr>`).join("") + "</tbody>";
   $("#corrnote").textContent = `Cholesterol tương quan rất mạnh với tuổi (r = ${fmt(mx[0][2])}) và khá mạnh với BMI (r = ${fmt(mx[1][2])}); tuổi và BMI cũng tương quan với nhau (r = ${fmt(mx[0][1])}).`;
   const rg = model.ranges;
   $("#summary").innerHTML = [["Số mẫu", model.n], ["Tuổi", `${rg.age[0]}–${rg.age[1]}`], ["BMI", `${fmt(rg.bmi[0], 1)}–${fmt(rg.bmi[1], 1)}`], ["Cholesterol", `${fmt(rg.chol[0], 1)}–${fmt(rg.chol[1], 1)}`]]

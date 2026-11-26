@@ -3,8 +3,8 @@ const API_BASE = (window.SITE_BASE || "").replace(/\/$/, "");  // /bai4 khi ch�
 const $ = (s) => document.querySelector(s);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = (v, d = 2, sign = false) => (v == null ? "–" : (v < 0 ? "−" : sign && v > 0 ? "+" : "") + Math.abs(v).toFixed(d).replace(".", ","));
-const GDP = "#7c5cd6", INFL = "#f0647a";
-const PCOL = ["#7c5cd6", "#2bb3a3", "#f0647a", "#f2a93b", "#4f8cf0"];
+const GDP = "#c9a34f", INFL = "#c4586f";
+const PCOL = ["#c9a34f", "#2fa08f", "#c4586f", "#8d73c4", "#4f86d6"];
 const PER = [[1996, 2000], [2001, 2007], [2008, 2011], [2012, 2019], [2020, 2024]];
 const perIdx = (y) => PER.findIndex(([a, b]) => y >= a && y <= b);
 let R = null, hoverYear = null, scPts = [];
@@ -53,7 +53,7 @@ function drawTime() {
   tl = { X, x0, x1, W, kind };
   if (kind === "lines") {
     const all = [...R.gdp_all, ...R.infl], yr = nice(Math.min(...all), Math.max(...all)), Y = (v) => M.t + (1 - (v - yr.lo) / (yr.hi - yr.lo)) * H;
-    g.fillStyle = "rgba(124,92,214,.10)"; g.fillRect(X(R.from - 0.5), M.t, X(R.to + 0.5) - X(R.from - 0.5), H);   // khoảng đang phân tích
+    g.fillStyle = "rgba(201,163,79,.13)"; g.fillRect(X(R.from - 0.5), M.t, X(R.to + 0.5) - X(R.from - 0.5), H);   // khoảng đang phân tích
     grid(g, w, h, yr, Y);
     g.strokeStyle = css("--ink"); g.lineWidth = 1; g.beginPath(); g.moveTo(M.l, Y(0)); g.lineTo(w - M.r, Y(0)); g.stroke();
     polyline(g, R.gdp_all_year.map((y, i) => [X(y), Y(R.gdp_all[i])]), GDP); R.gdp_all_year.forEach((y, i) => dot(g, X(y), Y(R.gdp_all[i]), GDP, 2.6));

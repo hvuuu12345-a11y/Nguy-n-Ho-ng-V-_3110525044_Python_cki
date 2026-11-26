@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Bài tập Lập trình Python nâng cao{% endblock %}</title>
   <meta name="description" content="Bốn bài tập Lập trình Python nâng cao: chuyển động Brown, bảng điều khiển cổ phiếu, hồi quy tuyến tính, lạm phát và tăng trưởng GDP Việt Nam.">
-  <meta name="theme-color" content="#7c5cd6">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%237c5cd6'/><path d='M20 66 L35 48 L47 60 L63 32 L80 44' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <meta name="theme-color" content="#0c0e15" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230c0e15'/><path d='M50 10 L90 50 L50 90 L10 50 Z' fill='none' stroke='%23d4af6a' stroke-width='5'/><path d='M28 57 L42 45 L52 53 L72 38' fill='none' stroke='%23d4af6a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script>(function(){try{var k=localStorage.getItem("theme");if(k==="light"||k==="dark")document.documentElement.dataset.theme=k}catch(e){}})();</script>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body class="p-{{ active or 'none' }}">
 <nav class="tabs" aria-label="Các bài tập">
   <div class="in">
     <a class="brand" href="/"{% if active == 'home' %} aria-current="page"{% endif %}>
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7a2fb"/><stop offset="1" stop-color="#6b4cd0"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M6 21 L11 15 L15 19 L20 10 L26 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2 L30 16 L16 30 L2 16 Z" fill="none" stroke="var(--accent)" stroke-width="1.4"/><path d="M16 6.5 L25.5 16 L16 25.5 L6.5 16 Z" fill="none" stroke="var(--accent)" stroke-width=".8" opacity=".55"/><path d="M10 18.5 L14 14.5 L17.2 17.3 L22 12.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Python nâng cao</span>
     </a>
     <span class="sep" aria-hidden="true"></span>
@@ -24,6 +26,9 @@
     <a href="/bai2/"{% if active == 'bai2' %} aria-current="page"{% endif %}><b>Bài 2</b> Cổ phiếu</a>
     <a href="/bai3/"{% if active == 'bai3' %} aria-current="page"{% endif %}><b>Bài 3</b> Hồi quy</a>
     <a href="/bai4/"{% if active == 'bai4' %} aria-current="page"{% endif %}><b>Bài 4</b> Lạm phát và GDP</a>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng / tối">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5 A8.5 8.5 0 0 1 12 20.5 Z" fill="currentColor"/></svg>
+    </button>
   </div>
 </nav>
 {% block content %}{% endblock %}
@@ -31,6 +36,16 @@
   <span>Học phần Lập trình Python nâng cao{% if active and active.startswith('bai') %} · Bài {{ active[-1] }}{% endif %}</span>
   <span class="foot-links"><a href="/">Trang chủ</a><a href="/docs">API</a></span>
 </footer>
+<script>
+document.getElementById("themebtn").addEventListener("click", function () {
+  var root = document.documentElement;
+  var now = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var next = now === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  window.dispatchEvent(new Event("resize"));   // để các biểu đồ canvas vẽ lại bằng màu mới
+});
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
